@@ -64,3 +64,6 @@ worker/.dev.vars
 # Archivos de desarrollo local
 .wrangler/
 *.log
+
+# Documentos privados de la página de contexto (se suben a KV, nunca al repo)
+contexto/
