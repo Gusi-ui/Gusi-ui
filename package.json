@@ -22,7 +22,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "images:projects": "node scripts/generate-project-images.mjs",
-    "csp": "node scripts/apply-csp.mjs"
+    "csp": "node scripts/apply-csp.mjs",
+    "contexto:subir": "node scripts/contexto-subir.mjs"
   },
   "pnpm": {
     "peerDependencyRules": {

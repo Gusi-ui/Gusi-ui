@@ -167,11 +167,16 @@ ${error ? `<p class="error" role="alert">${escapeHtml(error)}</p>` : ''}
   );
 
 const COPY_SCRIPT = `
-const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>{b.textContent=o},1500)};
+const flash=(b,t)=>{const o=b.dataset.label||(b.dataset.label=b.textContent);b.textContent=t;setTimeout(()=>{b.textContent=o},1500)};
+// Respaldo para navegadores que niegan la API del portapapeles (p. ej. los integrados en apps).
+const legacyCopy=t=>{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');
+a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok};
 document.addEventListener('click',async e=>{const b=e.target.closest('button[data-copy]');if(!b)return;
 const card=b.closest('.card');const text=b.dataset.copy==='link'
 ?location.origin+location.pathname+'#'+card.id:card.querySelector('pre').textContent;
-try{await navigator.clipboard.writeText(text);flash(b,'¡Copiado!')}catch{flash(b,'No se pudo copiar')}});`;
+let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{ok=legacyCopy(text)}
+flash(b,ok?'¡Copiado!':'No se pudo copiar')});`;
 
 const docsPage = (nonce: string, docs: Doc[]) => {
   const list = docs.length
