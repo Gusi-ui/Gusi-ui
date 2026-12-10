@@ -1,0 +1,160 @@
+---
+/**
+ * Soporte remoto para clientes (RustDesk con servidor propio soporte.alamia.es).
+ *
+ * El ejecutable lo sirve el bucket R2 "alamia-descargas" en descargas.alamia.es: pesa más
+ * de los 25 MiB que admite un asset estático del Worker. El nombre del archivo lleva la
+ * configuración del servidor (host y clave pública): no cambiarlo. Al actualizar RustDesk,
+ * subir el nuevo .exe con la misma clave de objeto (ver rustdesk/README.md del VPS).
+ */
+import SimplePageLayout from '@/layouts/SimplePageLayout.astro';
+import { CONTACT_EMAIL, WHATSAPP_PHONE, WHATSAPP_URL } from '@/lib/constants';
+
+const DESCARGA =
+  'https://descargas.alamia.es/rustdesk-host=soporte.alamia.es,key=K5f1Cw0DNBkWYquZL2rw5iGueEJ5kSvfY1zhqMA0FwA=,.exe';
+const telefono = `tel:${WHATSAPP_PHONE.replace(/\s/g, '')}`;
+---
+
+<SimplePageLayout
+  title="Soporte remoto | alamia.es"
+  description="Descarga el programa de ayuda remota de alamia.es para que pueda ayudarte en tu ordenador."
+  noindex
+>
+  <div class="container soporte">
+    <h1>Ayuda remota en tu ordenador</h1>
+    <p class="soporte-intro">
+      Con este programa puedo ver tu pantalla y ayudarte desde aquí. Solo tardas 2 minutos. Ten el
+      teléfono a mano.
+    </p>
+
+    <a class="btn btn-primary soporte-descarga" href={DESCARGA}>Descargar programa de ayuda</a>
+    <p class="soporte-nota">
+      Para Windows 10 y 11 · programa oficial RustDesk, firmado por su fabricante
+    </p>
+
+    <ol class="soporte-pasos">
+      <li>
+        <strong>Pulsa el botón azul.</strong> Si sale un aviso de que el archivo «no se descarga habitualmente»,
+        pulsa «Conservar».
+      </li>
+      <li>
+        <strong>Abre la carpeta Descargas y haz doble clic</strong> en el archivo que empieza por «rustdesk».
+        No le cambies el nombre. Si Windows pregunta si quieres permitir cambios, pulsa «Sí».
+      </li>
+      <li>
+        <strong>Léeme por teléfono el ID y la contraseña</strong> que salen a la izquierda de la ventana.
+        Abajo debe poner «Listo».
+      </li>
+      <li>
+        <strong>Si sale una ventanita pidiendo permiso, pulsa «Aceptar».</strong> Verás moverse el ratón:
+        soy yo. No tienes que hacer nada más.
+      </li>
+    </ol>
+
+    <section class="soporte-seguridad" aria-labelledby="soporte-seguridad-titulo">
+      <h2 id="soporte-seguridad-titulo">Tu seguridad</h2>
+      <p>
+        Solo puedo conectarme con la contraseña que tú me das, y ves todo lo que hago. Puedes cortar
+        cuando quieras cerrando la ventana.
+      </p>
+      <p>
+        Nunca te pediré las claves del banco. Si alguien te llama diciendo ser «soporte técnico» de
+        otra empresa, cuelga.
+      </p>
+    </section>
+
+    <p class="soporte-contacto">
+      ¿Dudas? Llámame al <a href={telefono}>{WHATSAPP_PHONE}</a>, escríbeme por
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener">WhatsApp</a> o a
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+    </p>
+  </div>
+</SimplePageLayout>
+
+<style>
+  .soporte {
+    max-width: 46rem;
+    padding-block: calc(var(--cabecera-alto) + 2rem) 3.5rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  .soporte h1 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .soporte-intro {
+    color: var(--text-secondary);
+    margin-bottom: 1.75rem;
+  }
+  .soporte-descarga {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: var(--radius-xl);
+  }
+  .soporte-nota {
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin: 0.6rem 0 2rem;
+  }
+  .soporte-pasos {
+    list-style: none;
+    counter-reset: paso;
+    padding: 0;
+    margin: 0;
+  }
+  .soporte-pasos li {
+    counter-increment: paso;
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 1.1rem 1.25rem 1.1rem 4.5rem;
+    margin-bottom: 0.85rem;
+  }
+  .soporte-pasos li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 1.25rem;
+    top: 1.1rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-full);
+    background: var(--primary-color);
+    color: var(--text-white);
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .soporte-pasos strong {
+    display: block;
+  }
+  .soporte-seguridad {
+    margin-top: 1.75rem;
+    padding: 1rem 1.25rem;
+    border-left: 6px solid #16a34a;
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+  }
+  .soporte-seguridad h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .soporte-seguridad p {
+    margin: 0.3rem 0;
+  }
+  .soporte-contacto {
+    margin-top: 1.75rem;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+  .soporte-contacto a {
+    color: var(--primary-text);
+  }
+</style>
