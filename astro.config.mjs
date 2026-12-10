@@ -18,6 +18,7 @@ export default defineConfig({
           '/gracias/',
           '/mantenimiento/gestionar/',
           '/proyectos-ejemplo/',
+          '/soporte/',
         ];
         return !noindexPaths.some((path) => page.includes(path));
       },
