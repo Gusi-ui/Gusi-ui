@@ -14,7 +14,6 @@ import { handleStripeWebhook } from './stripe-webhook';
 import { matchAllowedOrigin, resolveCorsOrigin, siteOriginFrom } from './origins';
 import { toPublicReview } from './reviews-public';
 import { serveStatic } from './static-site';
-import { handleContexto } from './contexto';
 import { isMailConfigured, sendMail } from './mail';
 
 const CONFIG = {
@@ -38,10 +37,6 @@ export default {
       url.hostname = url.hostname.slice(4);
       return Response.redirect(url.toString(), 301);
     }
-
-    // Página privada de documentos de contexto (ruta secreta + contraseña).
-    const contexto = await handleContexto(request, env, url);
-    if (contexto) return contexto;
 
     if (!url.pathname.startsWith('/api/')) return serveStatic(request, env, url);
 

@@ -69,39 +69,6 @@ Opcionales como vars: `SMTP_HOST`, `SMTP_PORT` (587 usa STARTTLS). En staging el
 asunto lleva el prefijo `[staging]`. Si falta la configuración, el formulario
 responde «Servicio de email no disponible» y el webhook de Stripe no envía nada.
 
-## Página privada de contexto
-
-Textos para copiar y pegar en una ruta secreta con contraseña. La sirve el Worker
-(`worker/src/contexto.ts`) y no está en `dist/`, en el sitemap ni en el repo.
-
-1. Secrets por entorno, escritos en tu terminal (con `--env staging` para dev.alamia.es):
-
-   ```bash
-   wrangler secret put CONTEXTO_PATH --config worker/wrangler.toml      # p. ej. contexto-k7q2m9
-   wrangler secret put CONTEXTO_PASSWORD --config worker/wrangler.toml
-   ```
-
-   Sin los dos, la ruta no existe (404). Cambiar la contraseña cierra todas las sesiones.
-
-2. Documentos: `.md` o `.txt` en la carpeta `contexto/` de la raíz (ignorada por git).
-   El nombre del archivo es el título; un prefijo `01-` ordena y no se muestra.
-
-   ```bash
-   pnpm contexto:subir --dry-run        # ver qué se subiría
-   pnpm contexto:subir                  # producción
-   pnpm contexto:subir --env staging    # staging
-   ```
-
-   Cada subida sustituye la lista entera (clave `contexto:docs` de `REVIEWS_KV`).
-
-3. Entrar en `https://alamia.es/<CONTEXTO_PATH>/`. La sesión dura 12 horas. Cada
-   documento tiene **Copiar texto** y **Copiar enlace**: el enlace abre ese documento
-   después de escribir la contraseña. Tras 10 fallos en una hora, la IP queda bloqueada
-   durante una hora.
-
-En local: añade `CONTEXTO_PATH` y `CONTEXTO_PASSWORD` a `worker/.dev.vars`, luego
-`pnpm contexto:subir --local` y `pnpm build && pnpm worker:dev`.
-
 ## Post-deploy checklist
 
 - [ ] `pnpm smoke <url>` en verde
