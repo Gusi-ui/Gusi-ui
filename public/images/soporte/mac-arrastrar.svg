@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="system-ui, -apple-system, sans-serif">
+  <title>Ventana de instalación del Mac: arrastra el icono de RustDesk a la carpeta Aplicaciones</title>
+  <rect x="2" y="2" width="596" height="296" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M2 16a14 14 0 0 1 14-14h568a14 14 0 0 1 14 14v26H2z" fill="#eef2f7"/>
+  <circle cx="24" cy="22" r="6" fill="#ff5f57"/><circle cx="44" cy="22" r="6" fill="#febc2e"/><circle cx="64" cy="22" r="6" fill="#28c840"/>
+  <text x="300" y="28" text-anchor="middle" font-size="15" fill="#475569">RustDesk</text>
+  <rect x="90" y="86" width="110" height="110" rx="26" fill="#0071ff"/>
+  <text x="145" y="160" text-anchor="middle" font-size="60" font-weight="700" fill="#ffffff">R</text>
+  <text x="145" y="230" text-anchor="middle" font-size="18" fill="#0f172a">RustDesk</text>
+  <path d="M400 104h40l10 12h50a8 8 0 0 1 8 8v64a8 8 0 0 1-8 8H400a8 8 0 0 1-8-8v-76a8 8 0 0 1 8-8z" fill="#60a5fa"/>
+  <text x="450" y="166" text-anchor="middle" font-size="28" font-weight="700" fill="#ffffff">A</text>
+  <text x="450" y="230" text-anchor="middle" font-size="18" fill="#0f172a">Aplicaciones</text>
+  <path d="M224 141h130" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
+  <path d="M344 124l26 17-26 17z" fill="#e11d48"/>
+  <text x="298" y="118" text-anchor="middle" font-size="17" font-weight="700" fill="#e11d48">Arrastra</text>
+  <text x="300" y="276" text-anchor="middle" font-size="16" fill="#64748b">Mantén pulsado el icono azul y suéltalo encima de la carpeta</text>
+</svg>

@@ -8,9 +8,11 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  /** Imagen para compartir el enlace (og:image); si falta, la de BaseLayout. */
+  ogImage?: string;
 }
 
-const { title, description = '', noindex = false } = Astro.props;
+const { title, description = '', noindex = false, ogImage } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
 ---
 
@@ -19,6 +21,7 @@ const canonical = new URL(Astro.url.pathname, SITE_URL).href;
   description={description || title}
   canonical={canonical}
   noindex={noindex}
+  ogImage={ogImage}
 >
   <slot name="head" slot="head" />
   <Header />
