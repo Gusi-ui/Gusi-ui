@@ -9,6 +9,9 @@
  *   en RustDesk (Ajustes → Servidor ID/Relay → Importar), que lee el portapapeles.
  * - iPhone/iPad: RustDesk para iOS no se puede controlar, y el control remoto de FaceTime no está
  *   disponible en la Unión Europea; solo queda ver la pantalla en una videollamada.
+ * Las imágenes de los pasos (public/images/soporte/*.svg) son dibujos simplificados, no capturas: los
+ * textos salen de la traducción española de RustDesk (src/lang/es.rs). El ID y la contraseña son de
+ * ejemplo. Si RustDesk cambia de aspecto, retocar el dibujo correspondiente.
  * Al actualizar RustDesk, subir los archivos nuevos con las mismas claves de objeto
  * (ver rustdesk/README.md del proyecto del VPS).
  */
@@ -31,6 +34,7 @@ const telefono = `tel:${WHATSAPP_PHONE.replace(/\s/g, '')}`;
 <SimplePageLayout
   title="Soporte remoto | alamia.es"
   description="Descarga el programa de ayuda remota de alamia.es para que pueda ayudarte en tu ordenador o tu móvil."
+  ogImage="/images/og/soporte.png"
   noindex
 >
   <div class="container soporte">
@@ -65,14 +69,38 @@ const telefono = `tel:${WHATSAPP_PHONE.replace(/\s/g, '')}`;
         <li>
           <strong>Abre la carpeta Descargas y haz doble clic</strong> en el archivo que empieza por «rustdesk».
           No le cambies el nombre. Si Windows pregunta si quieres permitir cambios, pulsa «Sí».
+          <img
+            class="soporte-dibujo"
+            src="/images/soporte/windows-permitir.svg"
+            alt="Aviso de Windows «¿Quieres permitir que esta aplicación haga cambios en el dispositivo?» con el botón «Sí» marcado en rojo."
+            width="560"
+            height="330"
+            loading="lazy"
+          />
         </li>
         <li>
           <strong>Léeme por teléfono el ID y la contraseña</strong> que salen a la izquierda de la ventana.
           Abajo debe poner «Listo».
+          <img
+            class="soporte-dibujo"
+            src="/images/soporte/escritorio-id.svg"
+            alt="Ventana de RustDesk: a la izquierda, bajo «Tu escritorio», el ID y la contraseña marcados en rojo; abajo a la izquierda, «Listo»."
+            width="720"
+            height="440"
+            loading="lazy"
+          />
         </li>
         <li>
           <strong>Si sale una ventanita pidiendo permiso, pulsa «Aceptar».</strong> Verás moverse el ratón:
           soy yo.
+          <img
+            class="soporte-dibujo soporte-dibujo-estrecho"
+            src="/images/soporte/escritorio-aceptar.svg"
+            alt="Ventanita de RustDesk que pide permiso para conectarse, con el botón «Aceptar» marcado en rojo."
+            width="400"
+            height="300"
+            loading="lazy"
+          />
         </li>
       </ol>
     </section>
@@ -102,14 +130,48 @@ const telefono = `tel:${WHATSAPP_PHONE.replace(/\s/g, '')}`;
         <li>
           <strong>Abre RustDesk y pégalo:</strong> abajo, «Ajustes» → «Servidor ID/Relay» → botón «Importar
           configuración de servidor» → «Aceptar».
+          <span class="soporte-dibujos">
+            <img
+              class="soporte-dibujo soporte-dibujo-movil"
+              src="/images/soporte/android-ajustes.svg"
+              alt="RustDesk en Android: 1, la pestaña «Ajustes» abajo a la derecha; 2, la opción «Servidor ID/Relay»."
+              width="360"
+              height="660"
+              loading="lazy"
+            />
+            <img
+              class="soporte-dibujo soporte-dibujo-movil"
+              src="/images/soporte/android-importar.svg"
+              alt="Ventana «Servidor ID/Relay»: 1, el botón «Importar configuración de servidor»; 2, el botón «Aceptar»."
+              width="360"
+              height="660"
+              loading="lazy"
+            />
+          </span>
         </li>
         <li>
           <strong>Comparte la pantalla:</strong> abajo, «Compartir pantalla» → «Iniciar Servicio» y acepta
           el aviso de captura de pantalla.
+          <img
+            class="soporte-dibujo soporte-dibujo-movil"
+            src="/images/soporte/android-compartir.svg"
+            alt="RustDesk en Android: 1, la pestaña «Compartir pantalla» abajo; 2, el botón azul «Iniciar Servicio»."
+            width="360"
+            height="660"
+            loading="lazy"
+          />
         </li>
         <li>
           <strong>Léeme por teléfono el ID y la contraseña</strong> que aparecen. Si necesito tocar la
           pantalla por ti, te diré cómo activar «Control de entrada».
+          <img
+            class="soporte-dibujo soporte-dibujo-movil"
+            src="/images/soporte/android-id.svg"
+            alt="RustDesk en Android con el servicio en marcha: arriba, el ID y la contraseña marcados en rojo, y al lado del botón rojo pone «Listo»."
+            width="360"
+            height="660"
+            loading="lazy"
+          />
         </li>
       </ol>
     </section>
@@ -130,6 +192,14 @@ const telefono = `tel:${WHATSAPP_PHONE.replace(/\s/g, '')}`;
         <li>
           <strong>Abre el archivo descargado y arrastra RustDesk a «Aplicaciones».</strong> Ábrelo desde
           Aplicaciones; si el Mac pregunta si quieres abrirlo, pulsa «Abrir».
+          <img
+            class="soporte-dibujo"
+            src="/images/soporte/mac-arrastrar.svg"
+            alt="Ventana de instalación: una flecha roja lleva el icono de RustDesk hasta la carpeta Aplicaciones."
+            width="600"
+            height="300"
+            loading="lazy"
+          />
         </li>
         <li>
           <strong>Copia este código</strong> (lleva los datos de mi servidor):
@@ -144,13 +214,37 @@ const telefono = `tel:${WHATSAPP_PHONE.replace(/\s/g, '')}`;
         <li>
           <strong>Pégalo en RustDesk:</strong> «Ajustes» → «Red» → «Desbloquear Ajustes de Red» (te pide
           la contraseña del Mac) → «Servidor ID/Relay» → «Importar configuración de servidor» → «Aplicar».
+          <img
+            class="soporte-dibujo"
+            src="/images/soporte/mac-red.svg"
+            alt="Ajustes de RustDesk en el Mac, por orden: 1, «Red» en la columna de la izquierda; 2, «Desbloquear Ajustes de Red»; 3, «Importar configuración de servidor»; 4, «Aplicar»."
+            width="720"
+            height="470"
+            loading="lazy"
+          />
         </li>
         <li>
           <strong>Da los permisos que pide RustDesk</strong> («Grabación de pantalla» y «Accesibilidad»):
           pulsa «Configurar» y activa RustDesk en la ventana que se abre.
+          <img
+            class="soporte-dibujo"
+            src="/images/soporte/mac-permisos.svg"
+            alt="A la izquierda, el aviso de permisos de RustDesk con el botón «Configurar» marcado; a la derecha, Ajustes del Sistema con el interruptor de RustDesk activado en verde."
+            width="720"
+            height="340"
+            loading="lazy"
+          />
         </li>
         <li>
           <strong>Léeme por teléfono el ID y la contraseña.</strong> Abajo debe poner «Listo».
+          <img
+            class="soporte-dibujo"
+            src="/images/soporte/escritorio-id.svg"
+            alt="Ventana de RustDesk: a la izquierda, bajo «Tu escritorio», el ID y la contraseña marcados en rojo; abajo a la izquierda, «Listo»."
+            width="720"
+            height="440"
+            loading="lazy"
+          />
         </li>
       </ol>
     </section>
@@ -170,6 +264,14 @@ const telefono = `tel:${WHATSAPP_PHONE.replace(/\s/g, '')}`;
         <li>
           <strong>Toca el botón de compartir pantalla</strong> (un rectángulo con una flecha) y luego
           «Iniciar transmisión».
+          <img
+            class="soporte-dibujo soporte-dibujo-movil"
+            src="/images/soporte/iphone-compartir.svg"
+            alt="Videollamada en el iPhone: en la barra de botones de abajo está marcado el de compartir pantalla, un rectángulo con una flecha hacia arriba."
+            width="360"
+            height="660"
+            loading="lazy"
+          />
         </li>
         <li>
           <strong>Para terminar, toca «Dejar de compartir»</strong> o cuelga la llamada.
@@ -198,7 +300,8 @@ const telefono = `tel:${WHATSAPP_PHONE.replace(/\s/g, '')}`;
 </SimplePageLayout>
 
 <script>
-  // Marca el apartado del aparato con el que se visita la página. Sin JavaScript se ven todos igual.
+  // Muestra solo el apartado del aparato con el que se visita la página; las pastillas cambian de
+  // apartado. Sin JavaScript se ven todos, y las pastillas son anclas que bajan a cada uno.
   const ua = navigator.userAgent;
   const esIpadModerno = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
   const os = /Android/i.test(ua)
@@ -217,16 +320,50 @@ const telefono = `tel:${WHATSAPP_PHONE.replace(/\s/g, '')}`;
     iphone: 'un iPhone o iPad',
   };
 
+  const pastillas = document.querySelectorAll<HTMLAnchorElement>('.soporte-equipos a[data-os]');
+  const bloques = document.querySelectorAll<HTMLElement>('.soporte-bloque[data-os]');
+  const existe = (id: string) => Array.from(bloques).some((b) => b.dataset.os === id);
+
+  function mostrar(elegido: string | null) {
+    bloques.forEach((b) => (b.hidden = b.dataset.os !== elegido));
+    pastillas.forEach((p) => {
+      const activa = p.dataset.os === elegido;
+      p.classList.toggle('soporte-activo', activa);
+      if (activa) p.setAttribute('aria-current', 'true');
+      else p.removeAttribute('aria-current');
+    });
+  }
+
   if (os) {
     document
       .querySelectorAll(`[data-os="${os}"]`)
       .forEach((el) => el.classList.add('soporte-tuyo'));
-    const aviso = document.getElementById('soporte-detectado');
-    if (aviso) {
-      aviso.textContent = `Parece que estás usando ${nombres[os]}. Tus pasos están marcados abajo.`;
-      aviso.hidden = false;
-    }
   }
+
+  const aviso = document.getElementById('soporte-detectado');
+  if (aviso) {
+    aviso.textContent = os
+      ? `Parece que estás usando ${nombres[os]}. Debajo tienes tus pasos. Si quieres ayuda en otro aparato, pulsa su botón.`
+      : 'Pulsa el botón del aparato en el que necesitas ayuda.';
+    aviso.hidden = false;
+  }
+
+  // Un enlace con #mac, #android… abre ese apartado aunque se visite desde otro aparato.
+  const pedido = location.hash.slice(1);
+  mostrar(existe(pedido) ? pedido : os);
+  window.addEventListener('hashchange', () => {
+    const nuevo = location.hash.slice(1);
+    if (existe(nuevo)) mostrar(nuevo);
+  });
+
+  pastillas.forEach((pastilla) => {
+    pastilla.addEventListener('click', (evento) => {
+      evento.preventDefault();
+      const elegido = pastilla.dataset.os ?? null;
+      mostrar(elegido);
+      history.replaceState(null, '', `#${elegido}`);
+    });
+  });
 
   document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((boton) => {
     boton.addEventListener('click', async () => {
@@ -292,10 +429,14 @@ const telefono = `tel:${WHATSAPP_PHONE.replace(/\s/g, '')}`;
     text-decoration: none;
   }
   .soporte-equipos a:hover,
-  .soporte-equipos a:focus-visible,
-  .soporte-equipos a.soporte-tuyo {
+  .soporte-equipos a:focus-visible {
     border-color: var(--primary-color);
     color: var(--primary-text);
+  }
+  .soporte-equipos a.soporte-activo {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: var(--text-white);
   }
   .soporte-bloque {
     scroll-margin-top: calc(var(--cabecera-alto) + 1rem);
@@ -372,6 +513,26 @@ const telefono = `tel:${WHATSAPP_PHONE.replace(/\s/g, '')}`;
   }
   .soporte-pasos strong {
     display: block;
+  }
+  .soporte-dibujo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 0.85rem;
+  }
+  .soporte-dibujo-estrecho {
+    max-width: 20rem;
+  }
+  .soporte-dibujo-movil {
+    max-width: 15rem;
+  }
+  .soporte-dibujos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  .soporte-dibujos .soporte-dibujo {
+    flex: 1 1 11rem;
   }
   .soporte-codigo {
     display: flex;

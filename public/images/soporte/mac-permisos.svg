@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif">
+  <title>Permisos del Mac: pulsa «Configurar» en RustDesk y activa el interruptor de RustDesk en Ajustes del Sistema</title>
+  <rect x="2" y="2" width="300" height="300" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="22" y="40" font-size="17" font-weight="700" fill="#0f172a">RustDesk</text>
+  <rect x="18" y="62" width="268" height="168" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text x="34" y="92" font-size="16" font-weight="700" fill="#9a3412">Permisos</text>
+  <g font-size="14" fill="#7c2d12">
+    <text x="34" y="120">Para controlar su escritorio debe</text>
+    <text x="34" y="140">otorgar permiso a RustDesk de</text>
+    <text x="34" y="160">«Grabación de pantalla».</text>
+  </g>
+  <rect x="34" y="176" width="120" height="38" rx="8" fill="#0071ff"/>
+  <text x="94" y="201" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">Configurar</text>
+  <rect x="26" y="168" width="136" height="54" rx="12" fill="none" stroke="#e11d48" stroke-width="5"/>
+  <text x="152" y="276" text-anchor="middle" font-size="15" fill="#64748b">Lo mismo con «Accesibilidad»</text>
+  <path d="M316 150h40" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>
+  <path d="M350 136l22 14-22 14z" fill="#e11d48"/>
+  <rect x="384" y="2" width="334" height="300" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M384 16a14 14 0 0 1 14-14h306a14 14 0 0 1 14 14v26H384z" fill="#eef2f7"/>
+  <text x="551" y="28" text-anchor="middle" font-size="14" fill="#475569">Ajustes del Sistema</text>
+  <text x="404" y="76" font-size="18" font-weight="700" fill="#0f172a">Grabación de pantalla</text>
+  <rect x="404" y="100" width="294" height="56" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="418" y="112" width="32" height="32" rx="8" fill="#0071ff"/>
+  <text x="434" y="135" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">R</text>
+  <text x="462" y="134" font-size="17" fill="#0f172a">RustDesk</text>
+  <rect x="628" y="114" width="52" height="28" rx="14" fill="#28c840"/>
+  <circle cx="666" cy="128" r="12" fill="#ffffff"/>
+  <rect x="618" y="104" width="72" height="48" rx="14" fill="none" stroke="#e11d48" stroke-width="5"/>
+  <text x="551" y="200" text-anchor="middle" font-size="15" fill="#64748b">Activa el interruptor (verde).</text>
+  <text x="551" y="224" text-anchor="middle" font-size="15" fill="#64748b">Si te pide la contraseña del Mac,</text>
+  <text x="551" y="246" text-anchor="middle" font-size="15" fill="#64748b">escríbela.</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Ventana de RustDesk con el ID y la contraseña a la izquierda y «Listo» abajo</title>
+  <rect x="2" y="2" width="716" height="436" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M2 16a14 14 0 0 1 14-14h688a14 14 0 0 1 14 14v26H2z" fill="#eef2f7"/>
+  <text x="360" y="29" text-anchor="middle" font-size="16" fill="#475569">RustDesk</text>
+  <rect x="2" y="42" width="290" height="356" fill="#f1f5f9"/>
+  <text x="28" y="88" font-size="24" font-weight="700" fill="#0f172a">Tu escritorio</text>
+  <text x="28" y="140" font-size="16" fill="#64748b">ID</text>
+  <text x="28" y="176" font-size="30" font-weight="700" fill="#0f172a" letter-spacing="1">123 456 789</text>
+  <text x="28" y="226" font-size="16" fill="#64748b">Contraseña de un solo uso</text>
+  <text x="28" y="262" font-size="30" font-weight="700" fill="#0f172a" letter-spacing="1">a7k2p9</text>
+  <rect x="14" y="112" width="262" height="170" rx="12" fill="none" stroke="#e11d48" stroke-width="5"/>
+  <text x="330" y="88" font-size="22" font-weight="700" fill="#94a3b8">Controlar escritorio remoto</text>
+  <rect x="330" y="112" width="360" height="52" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="348" y="145" font-size="18" fill="#cbd5e1">Introduzca el ID remoto</text>
+  <rect x="330" y="182" width="140" height="44" rx="10" fill="#e2e8f0"/>
+  <text x="400" y="210" text-anchor="middle" font-size="17" fill="#94a3b8">Conectar</text>
+  <path d="M2 398h716v26a14 14 0 0 1-14 14H16a14 14 0 0 1-14-14z" fill="#eef2f7"/>
+  <circle cx="34" cy="418" r="7" fill="#16a34a"/>
+  <text x="50" y="424" font-size="17" font-weight="600" fill="#0f172a">Listo</text>
+  <rect x="16" y="402" width="98" height="32" rx="10" fill="none" stroke="#e11d48" stroke-width="4"/>
+  <g font-size="18" font-weight="700" fill="#e11d48">
+    <text x="292" y="306">← Esto me lo lees</text>
+    <text x="126" y="424">← Debe poner «Listo»</text>
+  </g>
+</svg>

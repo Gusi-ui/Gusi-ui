@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Aviso de Windows «¿Quieres permitir que esta aplicación haga cambios?» con el botón «Sí» marcado</title>
+  <rect x="2" y="2" width="556" height="326" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M2 12a10 10 0 0 1 10-10h536a10 10 0 0 1 10 10v38H2z" fill="#1e3a8a"/>
+  <text x="22" y="33" font-size="16" fill="#ffffff">Control de cuentas de usuario</text>
+  <text x="22" y="88" font-size="21" font-weight="700" fill="#0f172a">¿Quieres permitir que esta aplicación</text>
+  <text x="22" y="116" font-size="21" font-weight="700" fill="#0f172a">haga cambios en el dispositivo?</text>
+  <rect x="22" y="142" width="44" height="44" rx="10" fill="#0071ff"/>
+  <text x="44" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">R</text>
+  <text x="80" y="171" font-size="19" fill="#0f172a">RustDesk</text>
+  <rect x="2" y="234" width="556" height="94" fill="#f1f5f9"/>
+  <rect x="22" y="258" width="250" height="48" rx="6" fill="#0067c0"/>
+  <text x="147" y="289" text-anchor="middle" font-size="19" font-weight="600" fill="#ffffff">Sí</text>
+  <rect x="288" y="258" width="250" height="48" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="413" y="289" text-anchor="middle" font-size="19" fill="#0f172a">No</text>
+  <rect x="14" y="250" width="266" height="64" rx="10" fill="none" stroke="#e11d48" stroke-width="5"/>
+</svg>
