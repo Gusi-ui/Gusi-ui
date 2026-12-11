@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 660" font-family="system-ui, -apple-system, sans-serif">
+  <title>Videollamada en el iPhone con el botón de compartir pantalla (rectángulo con flecha) marcado</title>
+  <rect x="4" y="4" width="352" height="652" rx="44" fill="#0f172a"/>
+  <rect x="16" y="16" width="328" height="628" rx="34" fill="#1e293b"/>
+  <rect x="130" y="26" width="100" height="26" rx="13" fill="#0f172a"/>
+  <circle cx="180" cy="230" r="62" fill="#475569"/>
+  <circle cx="180" cy="212" r="24" fill="#94a3b8"/>
+  <path d="M136 272a44 36 0 0 1 88 0z" fill="#94a3b8"/>
+  <text x="180" y="338" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">alamia.es</text>
+  <text x="180" y="364" text-anchor="middle" font-size="15" fill="#cbd5e1">Videollamada</text>
+  <rect x="28" y="510" width="304" height="96" rx="30" fill="#334155"/>
+  <g fill="#64748b">
+    <circle cx="72" cy="558" r="24"/>
+    <circle cx="136" cy="558" r="24"/>
+    <circle cx="200" cy="558" r="24"/>
+  </g>
+  <circle cx="288" cy="558" r="26" fill="#ef4444"/>
+  <path d="M276 562q12-12 24 0" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect x="122" y="548" width="28" height="20" rx="3" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <path d="M136 562v-12m-6 5l6-6 6 6" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="558" r="34" fill="none" stroke="#e11d48" stroke-width="5"/>
+  <text x="136" y="486" text-anchor="middle" font-size="17" font-weight="700" fill="#fb7185">Compartir pantalla</text>
+  <path d="M136 494v14" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+</svg>

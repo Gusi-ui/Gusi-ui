@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 660" font-family="system-ui, -apple-system, Roboto, sans-serif">
+  <title>RustDesk en Android con el servicio iniciado: el ID y la contraseña arriba, y «Listo»</title>
+  <rect x="4" y="4" width="352" height="652" rx="34" fill="#0f172a"/>
+  <rect x="16" y="16" width="328" height="628" rx="24" fill="#f1f5f9"/>
+  <path d="M16 40a24 24 0 0 1 24-24h280a24 24 0 0 1 24 24v52H16z" fill="#2196f3"/>
+  <text x="180" y="72" text-anchor="middle" font-size="22" fill="#ffffff">RustDesk</text>
+  <rect x="30" y="108" width="300" height="190" rx="10" fill="#ffffff"/>
+  <text x="50" y="142" font-size="16" fill="#1976d2">ID</text>
+  <text x="50" y="178" font-size="28" font-weight="700" fill="#0f172a" letter-spacing="1">123 456 789</text>
+  <text x="50" y="224" font-size="16" fill="#1976d2">Contraseña</text>
+  <text x="50" y="260" font-size="28" font-weight="700" fill="#0f172a" letter-spacing="1">a7k2p9</text>
+  <rect x="38" y="116" width="284" height="166" rx="12" fill="none" stroke="#e11d48" stroke-width="5"/>
+  <rect x="30" y="312" width="300" height="236" rx="10" fill="#ffffff"/>
+  <text x="50" y="346" font-size="20" font-weight="600" fill="#1976d2">Permisos</text>
+  <g font-size="15" fill="#64748b">
+    <text x="50" y="382">Captura de pantalla</text><text x="236" y="382" fill="#16a34a">SÍ</text>
+    <text x="50" y="416">Control de entrada</text><text x="236" y="416">NO</text>
+  </g>
+  <rect x="50" y="446" width="170" height="46" rx="8" fill="#ef4444"/>
+  <rect x="66" y="462" width="14" height="14" fill="#ffffff"/>
+  <text x="148" y="475" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">Detener servicio</text>
+  <circle cx="240" cy="469" r="6" fill="#16a34a"/>
+  <text x="252" y="475" font-size="16" fill="#16a34a">Listo</text>
+  <text x="180" y="600" text-anchor="middle" font-size="18" font-weight="700" fill="#e11d48">↑ Esto me lo lees</text>
+</svg>

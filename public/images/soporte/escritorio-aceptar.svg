@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Ventanita de RustDesk que pide permiso para conectarse, con el botón «Aceptar» marcado</title>
+  <rect x="2" y="2" width="396" height="296" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <circle cx="200" cy="66" r="32" fill="#0071ff"/>
+  <text x="200" y="77" text-anchor="middle" font-size="28" font-weight="700" fill="#ffffff">A</text>
+  <text x="200" y="128" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Soporte alamia.es</text>
+  <text x="200" y="156" text-anchor="middle" font-size="16" fill="#64748b">quiere conectarse a tu equipo</text>
+  <rect x="30" y="208" width="160" height="52" rx="10" fill="#0071ff"/>
+  <text x="110" y="241" text-anchor="middle" font-size="19" font-weight="600" fill="#ffffff">Aceptar</text>
+  <rect x="210" y="208" width="160" height="52" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="290" y="241" text-anchor="middle" font-size="19" fill="#0f172a">Cancelar</text>
+  <rect x="20" y="198" width="180" height="72" rx="14" fill="none" stroke="#e11d48" stroke-width="5"/>
+</svg>
