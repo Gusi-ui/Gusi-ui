@@ -7,26 +7,6 @@ type OpenCustomerPortalParams = {
   sessionId?: string;
 };
 
-/** Pide que se envíe un enlace de acceso al email de la suscripción. */
-export const requestPortalLink = async (email: string): Promise<string> => {
-  const response = await fetch(getPaymentsApi('/portal-request'), {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify({ email }),
-  });
-
-  const data = await response.json();
-
-  if (!response.ok || !data.success) {
-    throw new Error(data.message || 'No se pudo enviar el enlace');
-  }
-
-  return data.message as string;
-};
-
 export const openCustomerPortal = async ({
   token,
   sessionId,

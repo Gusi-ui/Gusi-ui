@@ -8,6 +8,13 @@ export const GOOGLE_REVIEWS_URL =
   'https://search.google.com/local/writereview?placeid=ChIJSadCmoe1pBIRcuyJg--BusU';
 
 /**
+ * Acceso al portal de clientes de Stripe (cuenta real; es público). Stripe envía
+ * el enlace de entrada al email del cliente, así no depende de nuestro correo.
+ * Se gestiona en Stripe → Configuración → Billing → Portal de clientes.
+ */
+export const STRIPE_PORTAL_LOGIN_URL = 'https://billing.stripe.com/p/login/00waEQ0bj17K4R20hE8N200';
+
+/**
  * Base de la API. En el navegador es el mismo origen de la página (alamia.es en
  * producción, dev.alamia.es en staging), salvo en `pnpm dev`, que llama al worker
  * local. En el build (sin window) se usa producción.
