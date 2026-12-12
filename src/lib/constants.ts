@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://alamia.es';
-export const SITE_NAME = 'alamia.es';
+export const SITE_NAME = 'alamia';
 export const CONTACT_EMAIL = 'info@alamia.es';
 export const WHATSAPP_URL = 'https://wa.me/34619027645';
 export const WHATSAPP_PHONE = '+34 619 027 645';

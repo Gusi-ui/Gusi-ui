@@ -9,7 +9,7 @@ const getInitialTheme = (): boolean => document.documentElement.classList.contai
 const applyTheme = (isDark: boolean): void => {
   document.documentElement.classList.toggle('dark', isDark);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isDark ? '#0e1726' : '#e9f0f6');
+  if (meta) meta.setAttribute('content', isDark ? '#0e1726' : '#ffffff');
 };
 
 const ThemeToggle = () => {

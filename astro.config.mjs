@@ -25,6 +25,18 @@ export default defineConfig({
     }),
     AstroPWA({
       registerType: 'autoUpdate',
+      manifest: {
+        name: 'alamia',
+        short_name: 'alamia',
+        description: 'Webs, correo y soporte para tu negocio',
+        lang: 'es',
+        background_color: '#ffffff',
+        theme_color: '#1d5b9e',
+        icons: [
+          { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+        ],
+      },
       workbox: {
         globPatterns: ['**/*.{js,css,ico,png,jpg,jpeg,svg,webp,avif,woff2}'],
         navigateFallback: null,
