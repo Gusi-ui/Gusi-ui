@@ -9,6 +9,9 @@ interface Props {
   description?: string;
   canonical?: string;
   ogImage?: string;
+  /** Texto al compartir, si debe ser distinto del título y la descripción. */
+  ogTitle?: string;
+  ogDescription?: string;
   noindex?: boolean;
 }
 
@@ -16,9 +19,14 @@ const {
   title = 'Desarrollador Freelance | Jose Martínez - Desarrollo Web & Apps | alamia.es',
   description = 'Desarrollador freelance experto en desarrollo web, aplicaciones móviles y soluciones digitales. Más de 50 proyectos exitosos. Especialista en React, Node.js y SEO.',
   canonical = SITE_URL,
-  ogImage = `${SITE_URL}/tu-foto-perfil-optimizada.jpg`,
+  ogImage,
+  ogTitle = title,
+  ogDescription = description,
   noindex = false,
 } = Astro.props;
+
+// Imagen por defecto al compartir: se genera con scripts/generate-share-image.mjs.
+const imagenCompartir = new URL(ogImage ?? '/images/og/alamia-compartir.jpg', SITE_URL).href;
 ---
 
 <!doctype html>
@@ -33,28 +41,40 @@ const {
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={imagenCompartir} />
+    {
+      !ogImage && (
+        <>
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta
+            property="og:image:alt"
+            content="Logotipo de alamia, dos bocadillos de conversación, con el texto «Webs, correo y soporte para tu negocio», junto a Jose de espaldas"
+          />
+        </>
+      )
+    }
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="es_ES" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonical} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`} />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={imagenCompartir} />
     <meta name="twitter:site" content="@gusi_dev" />
 
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Una sola meta, sin media: la gestiona el script de tema de abajo.
          Con dos metas atadas a prefers-color-scheme, el JS escribía sobre la
          variante clara y la barra del navegador ignoraba la elección manual. -->
-    <meta name="theme-color" content="#e9f0f6" />
+    <meta name="theme-color" content="#ffffff" />
 
     <script is:inline>
       // Único punto donde se decide el tema, antes del primer pintado.
@@ -67,7 +87,7 @@ const {
           const isDark = stored ? stored === 'dark' : prefersDark;
           document.documentElement.classList.toggle('dark', isDark);
           const meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', isDark ? '#0e1726' : '#e9f0f6');
+          if (meta) meta.setAttribute('content', isDark ? '#0e1726' : '#ffffff');
         } catch (e) {}
       })();
     </script>

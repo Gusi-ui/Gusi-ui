@@ -6,7 +6,7 @@ import Logo from './Logo.astro';
 <header class="cabecera">
   <div class="cabecera__barra">
     <a href="/" class="cabecera__marca" aria-label="alamia, ir al inicio">
-      <Logo />
+      <Logo id="cabecera" />
     </a>
 
     <nav id="nav-menu" class="cabecera__menu" aria-label="Navegación principal">
@@ -26,7 +26,7 @@ import Logo from './Logo.astro';
         aria-expanded="false"
         aria-controls="nav-menu"
       >
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"></path>
         </svg>
       </button>
