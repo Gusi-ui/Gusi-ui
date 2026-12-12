@@ -4,6 +4,10 @@
  * color del texto y así sirve en los dos temas y en el pie. Es decorativo; el
  * enlace que lo contiene lleva el nombre accesible.
  *
+ * Los tres puntos hacen la ola de «está escribiendo…»: tres veces al cargar (menos
+ * de 5 s, el máximo de WCAG 2.2.2 sin botón de pausa) y otra vez con el ratón o el
+ * foco encima del enlace.
+ *
  * Tamaños con --logo-icono, --logo-texto y --logo-hueco.
  * Archivo maestro: public/logo/logo-alamia.svg.
  */
@@ -31,9 +35,9 @@ const bocadillo =
     </g>
     <g transform="translate(6,26) scale(0.86)">
       <path d={bocadillo} fill="#1d5b9e"></path>
-      <circle cx="36" cy="50" r="8.5" fill="#ffffff"></circle>
-      <circle cx="60" cy="50" r="8.5" fill="#ffffff"></circle>
-      <circle cx="84" cy="50" r="8.5" fill="#f7b500"></circle>
+      <circle class="logo__punto" cx="36" cy="50" r="8.5" fill="#ffffff"></circle>
+      <circle class="logo__punto" cx="60" cy="50" r="8.5" fill="#ffffff"></circle>
+      <circle class="logo__punto" cx="84" cy="50" r="8.5" fill="#f7b500"></circle>
     </g>
   </svg>
   <span class="logo__texto">alamia</span>
@@ -61,5 +65,57 @@ const bocadillo =
     line-height: 1;
     letter-spacing: -0.035em;
     transition: font-size var(--logo-transicion, 0s);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .logo__punto {
+      animation: logo-escribe 1.3s ease-in-out calc(0.5s + var(--turno, 0s)) 3;
+    }
+
+    .logo__punto:nth-of-type(2) {
+      --turno: 0.15s;
+    }
+
+    .logo__punto:nth-of-type(3) {
+      --turno: 0.3s;
+    }
+
+    /* La primera animación sigue en la lista: si se quitara, volvería a empezar
+       al retirar el ratón. */
+    :global(a:focus-visible) .logo__punto {
+      animation:
+        logo-escribe 1.3s ease-in-out calc(0.5s + var(--turno, 0s)) 3,
+        logo-escribe-otra-vez 1.3s ease-in-out var(--turno, 0s) infinite;
+    }
+
+    @media (hover: hover) {
+      :global(a:hover) .logo__punto {
+        animation:
+          logo-escribe 1.3s ease-in-out calc(0.5s + var(--turno, 0s)) 3,
+          logo-escribe-otra-vez 1.3s ease-in-out var(--turno, 0s) infinite;
+      }
+    }
+  }
+
+  @keyframes logo-escribe {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+    }
+    30% {
+      transform: translateY(-11px);
+    }
+  }
+
+  @keyframes logo-escribe-otra-vez {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+    }
+    30% {
+      transform: translateY(-11px);
+    }
   }
 </style>
