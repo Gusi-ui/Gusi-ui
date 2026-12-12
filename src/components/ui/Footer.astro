@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 import { projectServices, maintenanceService } from '@/data/services';
 import { CONTACT_EMAIL, WHATSAPP_PHONE, WHATSAPP_URL } from '@/lib/constants';
 
@@ -38,9 +39,8 @@ const carta = [
 
     <div class="pie__columnas">
       <div class="pie__marca">
-        <a href="/" class="pie__logo">
-          <img src="/freelancer-icon-optimizado.png" alt="" width="36" height="36" loading="lazy" />
-          <span>alamia.es</span>
+        <a href="/" class="pie__logo" aria-label="alamia, ir al inicio">
+          <Logo />
         </a>
         <p>Webs para negocios pequeños, hechas en Mataró por Jose Martínez.</p>
       </div>
