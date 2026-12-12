@@ -615,12 +615,27 @@ html {
 
 .cookie-consent__actions .btn {
     flex: 1 1 auto;
+    justify-content: center;
     white-space: nowrap;
 }
 
 @media (max-width: 560px) {
     .cookie-consent {
         flex-direction: column;
+        flex-wrap: nowrap;
         align-items: stretch;
+        gap: var(--spacing-md);
+        padding: var(--spacing-md);
+        padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* En columna, los 22rem de base pasaban a ser alto y dejaban un hueco. */
+    .cookie-consent__body {
+        flex: none;
+    }
+
+    .cookie-consent__actions .btn {
+        flex: 1 1 0;
+        padding: 0.75rem var(--spacing-md);
     }
 }

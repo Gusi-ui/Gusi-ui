@@ -1,5 +1,5 @@
 .content-page {
-  padding-top: 5rem;
+  padding-top: calc(var(--cabecera-alto) + 0.75rem);
   min-height: 60vh;
 }
 

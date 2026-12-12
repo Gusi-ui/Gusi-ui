@@ -40,10 +40,17 @@ const initNavigation = (): void => {
 const initHeaderScroll = (): void => {
   const header = document.querySelector('.cabecera');
   if (!header) return;
+  // Dos umbrales distintos para que no parpadee justo en el límite.
+  const ENCOGER = 60;
+  const AGRANDAR = 20;
+  let compacta = false;
   let ticking = false;
   const update = () => {
-    header.classList.toggle('scrolled', window.scrollY > 8);
     ticking = false;
+    const y = window.scrollY;
+    if (compacta ? y >= AGRANDAR : y <= ENCOGER) return;
+    compacta = !compacta;
+    header.classList.toggle('es-compacta', compacta);
   };
   window.addEventListener(
     'scroll',
@@ -55,10 +62,12 @@ const initHeaderScroll = (): void => {
     },
     { passive: true }
   );
+  update();
 };
 
 const initSmoothScrolling = (): void => {
-  const headerHeight = 68;
+  // Al llegar al destino la cabecera ya está encogida.
+  const headerHeight = 64;
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       const href = link.getAttribute('href');

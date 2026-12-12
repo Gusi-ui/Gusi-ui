@@ -5,34 +5,93 @@
    que el tema oscuro no necesita reglas propias aquí. */
 
 :root {
-  --cabecera-alto: 4.25rem;
+  /* El contenido reserva siempre el alto grande: así no salta al encoger. */
+  --cabecera-alto: 116px;
+  --cabecera-alto-compacta: 64px;
+  --cabecera-icono: 102px;
+  --cabecera-icono-compacto: 53px;
+  --cabecera-texto: 60px;
+  --cabecera-texto-compacto: 32px;
+  --cabecera-hueco: 18px;
+  --cabecera-hueco-compacto: 10px;
+  --cabecera-relleno: 40px;
+  --cabecera-transicion: 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --cabecera-fondo: #ffffff;
+  --cabecera-borde: #d5dee8;
+  --cabecera-boton: #e9f0f6;
+}
+
+.dark {
+  --cabecera-fondo: var(--bg-primary);
+  --cabecera-borde: var(--rule);
+  --cabecera-boton: var(--bg-card);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --cabecera-alto: 84px;
+    --cabecera-alto-compacta: 56px;
+    --cabecera-icono: 68px;
+    --cabecera-icono-compacto: 44px;
+    --cabecera-texto: 42px;
+    --cabecera-texto-compacto: 28px;
+    --cabecera-hueco: 12px;
+    --cabecera-hueco-compacto: 8px;
+    --cabecera-relleno: 16px;
+  }
+}
+
+/* Móviles muy estrechos: a tamaño completo el logotipo empuja el menú fuera. */
+@media (max-width: 359px) {
+  :root {
+    --cabecera-icono: 56px;
+    --cabecera-texto: 34px;
+    --cabecera-hueco: 10px;
+  }
 }
 
 /* ----- Cabecera ----- */
 .cabecera {
+  --logo-icono: var(--cabecera-icono);
+  --logo-texto: var(--cabecera-texto);
+  --logo-hueco: var(--cabecera-hueco);
+  --logo-transicion: var(--cabecera-transicion);
+
   position: fixed;
   inset: 0 0 auto;
   z-index: 999;
   padding-top: env(safe-area-inset-top, 0px);
-  background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--cabecera-fondo);
   border-bottom: 1px solid transparent;
-  transition: border-color var(--transition-fast);
-}
-
-.cabecera.scrolled {
-  border-bottom-color: var(--rule);
+  transition: border-color var(--cabecera-transicion), box-shadow var(--cabecera-transicion);
 }
 
 .cabecera__barra {
-  max-width: 72rem;
-  height: var(--cabecera-alto);
+  box-sizing: border-box;
+  /* El interior mide 72rem, como el contenido: así el logotipo cae alineado. */
+  max-width: calc(72rem + 2 * var(--cabecera-relleno));
+  height: calc(var(--cabecera-alto) - 1px);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--cabecera-relleno);
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 24px;
+  transition: height var(--cabecera-transicion);
+}
+
+/* Al bajar: la clase la pone site-init.ts. */
+.cabecera.es-compacta {
+  --logo-icono: var(--cabecera-icono-compacto);
+  --logo-texto: var(--cabecera-texto-compacto);
+  --logo-hueco: var(--cabecera-hueco-compacto);
+
+  border-bottom-color: var(--cabecera-borde);
+  box-shadow: 0 4px 16px rgb(19 34 56 / 6%);
+}
+
+.cabecera.es-compacta .cabecera__barra {
+  height: calc(var(--cabecera-alto-compacta) - 1px);
 }
 
 .cabecera__marca {
@@ -46,21 +105,20 @@
 .cabecera__menu {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 36px;
 }
 
 .cabecera__menu a {
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-md);
-  color: var(--text-secondary);
-  font-weight: 500;
+  padding: 12px 0;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
   text-decoration: none;
-  transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.cabecera__menu a:hover {
-  color: var(--text-primary);
-  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+.cabecera__menu a:hover,
+.cabecera__menu a:focus-visible {
+  color: var(--primary-text);
 }
 
 .cabecera__acciones {
@@ -82,14 +140,12 @@
   cursor: pointer;
 }
 
-.cabecera .theme-toggle:hover,
-.cabecera__abrir:hover {
+.cabecera .theme-toggle:hover {
   color: var(--text-primary);
   background: color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
 
-.cabecera .theme-toggle svg,
-.cabecera__abrir svg {
+.cabecera .theme-toggle svg {
   flex: none;
   width: 1.3rem;
   height: 1.3rem;
@@ -97,6 +153,17 @@
 
 .cabecera__abrir {
   display: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--cabecera-boton);
+  color: var(--text-primary);
+}
+
+.cabecera__abrir svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
 }
 
 .cabecera a:focus-visible,
@@ -105,7 +172,13 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 720px) {
+/* Por debajo de 900 px el logotipo grande y los cuatro enlaces no caben en
+   una línea, así que el menú se pliega antes de cambiar a tamaños de móvil. */
+@media (max-width: 900px) {
+  .cabecera__barra {
+    gap: 12px;
+  }
+
   .cabecera__abrir {
     display: inline-grid;
   }
@@ -119,9 +192,9 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 0.5rem 1rem 1rem;
-    background: var(--bg-primary);
-    border-bottom: 1px solid var(--rule);
+    padding: 8px var(--cabecera-relleno) 16px;
+    background: var(--cabecera-fondo);
+    border-bottom: 1px solid var(--cabecera-borde);
   }
 
   .cabecera__menu.active {
@@ -129,14 +202,16 @@
   }
 
   .cabecera__menu a {
-    padding: 0.85rem 0.25rem;
-    border-radius: 0;
-    border-bottom: 1px solid var(--rule);
-    font-size: 1.05rem;
+    padding: 14px 0;
+    font-size: 20px;
   }
+}
 
-  .cabecera__menu a:last-child {
-    border-bottom: 0;
+@media (prefers-reduced-motion: reduce) {
+  .cabecera,
+  .cabecera__barra {
+    --cabecera-transicion: 0s;
+    --logo-transicion: 0s;
   }
 }
 
