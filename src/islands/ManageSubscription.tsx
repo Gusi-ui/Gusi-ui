@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import Icon from '@/components/ui/Icon';
-import { openCustomerPortal, requestPortalLink } from '@/lib/payments/customer-portal';
+import { STRIPE_PORTAL_LOGIN_URL } from '@/lib/constants';
+import { openCustomerPortal } from '@/lib/payments/customer-portal';
 import { showNotification } from '@/lib/notifications';
 
-type Vista = 'formulario' | 'enlaceEnviado' | 'abriendo' | 'vueltaDelPortal';
+type Vista = 'acceso' | 'abriendo' | 'vueltaDelPortal';
 
 const ManageSubscription = () => {
-  const [email, setEmail] = useState('');
-  const [vista, setVista] = useState<Vista>('formulario');
-  const [isLoading, setIsLoading] = useState(false);
+  const [vista, setVista] = useState<Vista>('acceso');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -28,31 +27,9 @@ const ManageSubscription = () => {
 
     openCustomerPortal({ token }).catch((error: Error) => {
       showNotification(error.message || 'No se pudo abrir el portal de gestión.', 'error');
-      setVista('formulario');
+      setVista('acceso');
     });
   }, []);
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    if (!email.trim()) {
-      showNotification('Introduce el email que usaste al contratar el mantenimiento.', 'error');
-      return;
-    }
-
-    setIsLoading(true);
-
-    try {
-      const mensaje = await requestPortalLink(email.trim());
-      setVista('enlaceEnviado');
-      showNotification(mensaje, 'success');
-    } catch (error) {
-      const err = error as Error;
-      showNotification(err.message || 'No se pudo enviar el enlace.', 'error');
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   return (
     <div className="checkout-status checkout-status-manage">
@@ -74,41 +51,18 @@ const ManageSubscription = () => {
         </p>
       )}
 
-      {vista === 'enlaceEnviado' && (
-        <p className="checkout-manage-return">
-          Revisa tu correo. Si hay una suscripción activa con ese email, recibirás un enlace de
-          acceso. Caduca en 15 minutos y solo funciona una vez.
-        </p>
-      )}
-
-      {vista === 'formulario' && (
+      {vista === 'acceso' && (
         <>
           <p>
-            Te enviamos un enlace de acceso al email con el que contrataste el mantenimiento. Desde
-            ahí entrarás al portal seguro de Stripe para cancelar, cambiar tarjeta o ver facturas.
+            Entra en el portal seguro de Stripe para cancelar, cambiar la tarjeta o ver tus
+            facturas. Escribe allí el email con el que contrataste el mantenimiento y Stripe te
+            enviará un enlace de acceso.
           </p>
 
-          <form className="checkout-manage-form" onSubmit={handleSubmit}>
-            <label htmlFor="manage-email" className="checkout-manage-label">
-              Email de la suscripción
-            </label>
-            <input
-              id="manage-email"
-              type="email"
-              name="email"
-              autoComplete="email"
-              required
-              placeholder="tu@email.com"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              disabled={isLoading}
-              className="checkout-manage-input"
-            />
-            <button type="submit" className="btn btn-primary btn-full" disabled={isLoading}>
-              <Icon name={isLoading ? 'spinner' : 'envelope'} spin={isLoading} />
-              <span>{isLoading ? 'Enviando enlace...' : 'Enviarme el enlace de acceso'}</span>
-            </button>
-          </form>
+          <a href={STRIPE_PORTAL_LOGIN_URL} className="btn btn-primary btn-full">
+            <Icon name="shield-halved" />
+            <span>Entrar en el portal de Stripe</span>
+          </a>
 
           <p className="checkout-manage-note">
             El mantenimiento mensual solo admite tarjeta. Bizum está disponible en los proyectos de
