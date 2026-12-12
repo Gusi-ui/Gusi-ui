@@ -1,7 +1,7 @@
 /**
  * CLOUDFLARE WORKER - Web, formulario de contacto, reseñas y pagos de alamia.es
  *
- * El correo sale por SMTP del buzón de IONOS (ver mail.ts).
+ * El correo sale por SMTP del buzón de IONOS, con Cloudflare de reserva (ver mail.ts).
  */
 
 import {
@@ -15,6 +15,7 @@ import { matchAllowedOrigin, resolveCorsOrigin, siteOriginFrom } from './origins
 import { toPublicReview } from './reviews-public';
 import { serveStatic } from './static-site';
 import { isMailConfigured, sendMail } from './mail';
+import { guardarMensajeContacto } from './contact-store';
 
 const CONFIG = {
   emailDestino: 'info@alamia.es',
@@ -145,6 +146,9 @@ async function handleContacto(request, env) {
     const email = sanitizar(datos.email);
     const servicio = sanitizar(datos.service);
     const mensaje = sanitizar(datos.message);
+
+    // Antes de enviar: si el correo falla, el mensaje no se pierde.
+    await guardarMensajeContacto(env.REVIEWS_KV, { nombre, email, servicio, mensaje });
 
     if (!isMailConfigured(env)) {
       return jsonError('Servicio de email no disponible', 500, request);
