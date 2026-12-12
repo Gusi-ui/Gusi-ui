@@ -76,6 +76,10 @@ Sending** (binding `EMAIL`). En el plan Free solo entrega a direcciones
 verificadas, así que está limitado a `info@alamia.es`: los correos a clientes
 (confirmación de pago y enlace del portal) siguen dependiendo de IONOS.
 
+Mientras tanto los cubre Stripe: recibos automáticos (Configuración → Correos
+electrónicos de clientes) y acceso al portal con `STRIPE_PORTAL_LOGIN_URL`
+(`src/lib/constants.ts`). Por eso la web ya no llama a `/portal-request`.
+
 Requisitos, una vez por cuenta: `alamia.es` activado en Email Sending y
 `info@alamia.es` verificada como dirección de destino. **No activar Email
 Routing** en alamia.es: cambiaría los MX, que son de IONOS.
