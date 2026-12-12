@@ -69,6 +69,21 @@ Opcionales como vars: `SMTP_HOST`, `SMTP_PORT` (587 usa STARTTLS). En staging el
 asunto lleva el prefijo `[staging]`. Si falta la configuración, el formulario
 responde «Servicio de email no disponible» y el webhook de Stripe no envía nada.
 
+### Reserva de Cloudflare y copia de los mensajes
+
+Si IONOS no responde en 5 segundos, el correo sale por **Cloudflare Email
+Sending** (binding `EMAIL`). En el plan Free solo entrega a direcciones
+verificadas, así que está limitado a `info@alamia.es`: los correos a clientes
+(confirmación de pago y enlace del portal) siguen dependiendo de IONOS.
+
+Requisitos, una vez por cuenta: `alamia.es` activado en Email Sending y
+`info@alamia.es` verificada como dirección de destino. **No activar Email
+Routing** en alamia.es: cambiaría los MX, que son de IONOS.
+
+Además, cada mensaje del formulario se guarda 90 días en KV (`REVIEWS_KV`, claves
+`contacto:<fecha>:<id>`), aunque falle el correo. Para leerlos: panel de
+Cloudflare → Storage & Databases → KV → buscar por el prefijo `contacto:`.
+
 ## Post-deploy checklist
 
 - [ ] `pnpm smoke <url>` en verde

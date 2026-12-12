@@ -22,6 +22,13 @@ kv_namespaces = [
   { binding = "REVIEWS_KV", id = "6d1616fd6ada4d109170b1e11a28ce2f" }
 ]
 
+# Correo de reserva si IONOS no responde (worker/src/mail.ts). En el plan Free
+# solo entrega a direcciones verificadas en la cuenta; se limita a esa.
+[[send_email]]
+name = "EMAIL"
+destination_address = "info@alamia.es"
+allowed_sender_addresses = ["info@alamia.es"]
+
 # Este Worker sirve la web (dist/ de Astro) y la API (/api/*). Recibe todas las
 # peticiones para poder redirigir www y fijar cabeceras de caché y seguridad.
 # Compilar la web (pnpm build en la raíz) antes de desplegar.
@@ -63,6 +70,11 @@ routes = [
 kv_namespaces = [
   { binding = "REVIEWS_KV", id = "6f2973fa60ae4acca3fd2d3e782db939" }
 ]
+
+[[env.staging.send_email]]
+name = "EMAIL"
+destination_address = "info@alamia.es"
+allowed_sender_addresses = ["info@alamia.es"]
 
 [env.staging.vars]
 ENVIRONMENT = "staging"
